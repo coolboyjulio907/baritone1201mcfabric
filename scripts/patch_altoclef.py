@@ -4,3 +4,6 @@ s,n=re.subn(r'    if \(getProject\(\)\.hasProperty\("altoclef\.development"\)\) 
 assert n==1
 assert 'nether-pathfinder:1.5' in s
 p.write_text(s.replace('nether-pathfinder:1.5','nether-pathfinder:1.6'))
+
+s = pathlib.Path('settings.gradle.kts')
+s.write_text(s.read_text().replace('maven("https://jitpack.io")', 'maven("https://maven.fallenbreath.me/jitpack")\n        maven("https://jitpack.io")'))
